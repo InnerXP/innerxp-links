@@ -8,14 +8,100 @@
 <meta name="color-scheme" content="dark">
 <title>InnerXP</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<script>
+// Everything the page decides, resolved before the body is parsed — so the
+// Smart App Banner below can be written while <head> is still being read.
+var REFERRAL = (function () {
+  'use strict';
+
+  // ── Configuration ──────────────────────────────────────────────────────────
+  //
+  // The host the invitation itself lives on — the one the app's App Link filter
+  // and the AASA claim (`/r/*`). The *Open* button points back at it.
+  var LINK_HOST = 'app.innerxp.ai';
+
+  // The two apps a link can lead to. Dev and prod share the link's host,
+  // `app.innerxp.ai/r/<code>`, so the path cannot say which backend minted
+  // the code. The page installs the **prod** app; the dev backend mints its
+  // links with `?app=dev` (REFERRAL_LINK_BASE_URL defaults from APP_ENV), and
+  // that installs the dev app instead — the only one whose backend can redeem
+  // the code. Netlify carries the query through the 302 in netlify.toml.
+  var APPS = {
+    prod: { playPackage: 'ai.innerxp.lumo', appStoreId: '6799005967' },
+    dev:  { playPackage: 'ai.innerxp.lumo.dev', appStoreId: '' }
+  };
+  var DEFAULT_APP = 'prod';
+
+  // Whether the prod app is on sale in the App Store. Until version 1.0 is
+  // released its listing answers 404, so the App Store button and Apple's
+  // Smart App Banner stay off; flipping this one value turns both on.
+  var APP_STORE_LIVE = false;
+
+  // The shape of a code the server mints (REFERRAL_FLOW_PLAN § 3). Anything
+  // else is not passed on to a store or back to the app.
+  var CODE_PATTERN = /^[a-z0-9-]{3,40}$/;
+
+  // ── The code ───────────────────────────────────────────────────────────────
+  //
+  // Read off the path, `/r/<code>`, and never rendered: the page says nothing
+  // about who sent the link. It travels on in three places only — the Play
+  // referrer, the *Open* link and the banner's app-argument — always
+  // URL-encoded, never as markup.
+  var match = location.pathname.match(/^\/r\/([^/]+)\/?$/);
+  var raw = match ? safeDecode(match[1]).toLowerCase() : '';
+  var code = CODE_PATTERN.test(raw) ? raw : '';
+
+  function safeDecode(value) {
+    try { return decodeURIComponent(value); } catch (e) { return ''; }
+  }
+
+  var requested = new URLSearchParams(location.search).get('app');
+  var app = APPS[requested] ? APPS[requested] : APPS[DEFAULT_APP];
+
+  // iPadOS reports itself as a Mac; a Mac with a touch screen is an iPad.
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+
+  var appStoreUrl = APP_STORE_LIVE && app.appStoreId
+    ? 'https://apps.apple.com/app/id' + app.appStoreId
+    : '';
+
+  // Apple's Smart App Banner. Its *Open* hands `app-argument` to an installed
+  // app, which is the iOS way back in after an install, beside the *Open*
+  // button (F7). Safari reads it as the page is parsed, so it is written into
+  // <head> here rather than added to the DOM later. The code is checked
+  // against CODE_PATTERN above, so nothing but [a-z0-9-] reaches the markup.
+  if (appStoreUrl) {
+    var argument = code ? ', app-argument=https://' + LINK_HOST + '/r/' + code : '';
+    document.write('<meta name="apple-itunes-app" content="app-id=' + app.appStoreId + argument + '">');
+  }
+
+  return {
+    linkHost: LINK_HOST,
+    code: code,
+    playUrl: 'https://play.google.com/store/apps/details?id=' + encodeURIComponent(app.playPackage)
+      + (code ? '&referrer=' + encodeURIComponent('code=' + code) : ''),
+    appStoreUrl: appStoreUrl,
+    // Each store's button where it can install something: Play everywhere but
+    // an iPhone or iPad, the App Store everywhere but Android.
+    showsPlay: !isIOS,
+    showsAppStore: Boolean(appStoreUrl) && !isAndroid
+  };
+})();
+</script>
 
 <style>
 /* Tokens mirror docs/DESIGN_SYSTEM.md in innerxp-mobile, as auth/action.html does.
    No frame draws this page: it is the web fallback of a Resonance Link
    (spec 3.8 Referral, KAN-84), shown only where the app is not installed. */
+
+/* Self-hosted, as on the other pages here: Google Fonts would hand every
+   reader's IP address to Google before the page has said anything. */
+@font-face{font-family:'Hanken Grotesk';src:url('/fonts/HankenGrotesk-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/fonts/SpaceGrotesk-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/fonts/SpaceGrotesk-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+
 :root{
   --bg:#050505;
   --surface:rgba(255,255,255,.05);
@@ -95,7 +181,7 @@ footer{
 }
 footer button{
   background:none;border:0;padding:0;cursor:pointer;
-  font-family:var(--font-display);font-size:10px;line-height:15px;
+  font-family:var(--font-display);font-weight:500;font-size:10px;line-height:15px;
   color:var(--text-muted);
 }
 footer button[aria-pressed="true"]{color:var(--cyan)}
@@ -126,25 +212,7 @@ footer span{color:var(--border-subtle)}
 (function () {
   'use strict';
 
-  // ── Configuration ──────────────────────────────────────────────────────────
-  //
-  // The host the invitation itself lives on — the one the app's App Link filter
-  // and the AASA claim (`/r/*`). The *Open* button points back at it.
-  var LINK_HOST = 'app.innerxp.ai';
-
-  // The Android app the Play button installs. The **dev** app for now: only the
-  // dev environment is being built, and a link minted by the dev backend must
-  // install the dev app for the install referrer to reach anything that can
-  // read it. Switch to `ai.innerxp.lumo` when prod is stood up.
-  var PLAY_PACKAGE = 'ai.innerxp.lumo.dev';
-
-  // The App Store listing. Empty until the app has a public one — the button
-  // stays hidden rather than pointing at nothing.
-  var APP_STORE_URL = '';
-
-  // The shape of a code the server mints (REFERRAL_FLOW_PLAN § 3). Anything
-  // else is not passed on to the store.
-  var CODE_PATTERN = /^[a-z0-9-]{3,40}$/;
+  // The code, the app and the store links are resolved in <head> (REFERRAL).
 
   // ── Copy ── dev copy: no frame draws this page.
   var COPY = {
@@ -160,20 +228,6 @@ footer span{color:var(--border-subtle)}
     }
   };
 
-  // ── The code ───────────────────────────────────────────────────────────────
-  //
-  // Read off the path, `/r/<code>`, and never rendered: the page says nothing
-  // about who sent the link. It travels on in two places only — the Play
-  // referrer and the *Open* link — both URL-encoded and set as attributes,
-  // never as markup.
-  var match = location.pathname.match(/^\/r\/([^/]+)\/?$/);
-  var raw = match ? safeDecode(match[1]).toLowerCase() : '';
-  var code = CODE_PATTERN.test(raw) ? raw : '';
-
-  function safeDecode(value) {
-    try { return decodeURIComponent(value); } catch (e) { return ''; }
-  }
-
   // ── The buttons ────────────────────────────────────────────────────────────
   var open = document.getElementById('open');
   var play = document.getElementById('play');
@@ -182,23 +236,23 @@ footer span{color:var(--border-subtle)}
 
   // Play keeps `referrer` through the install, and the app reads it on its
   // first launch (KAN-84 F6, `InstallReferrerService`).
-  var playUrl = 'https://play.google.com/store/apps/details?id=' + encodeURIComponent(PLAY_PACKAGE);
-  if (code) playUrl += '&referrer=' + encodeURIComponent('code=' + code);
-  play.href = playUrl;
-  play.hidden = false;
+  if (REFERRAL.showsPlay) {
+    play.href = REFERRAL.playUrl;
+    play.hidden = false;
+  }
 
-  if (APP_STORE_URL) {
-    appstore.href = APP_STORE_URL;
+  if (REFERRAL.showsAppStore) {
+    appstore.href = REFERRAL.appStoreUrl;
     appstore.hidden = false;
   }
 
   // *Open* is the iOS way back in after an install (F7): an ordinary universal
   // link to the invitation. iOS will not open an app from a link to the page's
   // **own** domain, so the button exists only where this page is served from
-  // another host — the landing subdomain — and never on LINK_HOST itself,
+  // another host — the landing subdomain — and never on the link's host itself,
   // where it would silently do nothing.
-  if (code && location.hostname !== LINK_HOST) {
-    open.href = 'https://' + LINK_HOST + '/r/' + encodeURIComponent(code);
+  if (REFERRAL.code && location.hostname !== REFERRAL.linkHost) {
+    open.href = 'https://' + REFERRAL.linkHost + '/r/' + encodeURIComponent(REFERRAL.code);
     open.hidden = false;
     hint.hidden = false;
   }

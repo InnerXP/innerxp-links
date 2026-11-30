@@ -106,18 +106,42 @@ What the page does with the code, and nothing else:
   reader is already on, so on this host the button would do nothing. That is the whole reason for
   the 302 — it puts the reader on `get.innerxp.ai`, where the button points back at
   `app.innerxp.ai/r/<code>` and is a real universal link.
+- **Apple's Smart App Banner carries it too**, once the App Store is on (below):
+  `<meta name="apple-itunes-app" content="app-id=6799005967, app-argument=https://app.innerxp.ai/r/<code>">`.
+  Its *Open* is a second way back into the app after an iOS install. Safari reads the banner as
+  the page is parsed, so the page writes it into `<head>` from an inline script rather than adding
+  it later.
 - **It is never rendered.** The page says nothing about who sent the link, and the code goes only
-  into the two URLs above, encoded and set as attributes.
+  into the three URLs above, encoded and checked against the shape the server mints
+  (`[a-z0-9-]{3,40}`). Anything else is dropped.
 
-Two things are deliberately unfinished:
+**Which app it installs.** Dev and prod share the link's host, so the path cannot say which
+backend minted the code. The page installs the **prod** app (`ai.innerxp.lumo`), and
+**`?app=dev` installs the dev app** (`ai.innerxp.lumo.dev`) — the only one whose backend can
+redeem a dev code. **The dev backend adds the query itself**: its `REFERRAL_LINK_BASE_URL`
+defaults from `APP_ENV`, so a dev link reads `https://app.innerxp.ai/r/<code>?app=dev` and a prod
+link `https://app.innerxp.ai/r/<code>`. Netlify carries the query through the 302, and the app
+reads only the path, so nothing changes where the app is installed. Any other value is the default.
+A dev link shared before the backend began adding the query has none, and its fallback installs
+the prod app — open the share screen again for a marked link.
 
-1. **`PLAY_PACKAGE` is the dev app** (`ai.innerxp.lumo.dev`), because only dev is being built.
-   Switch it to `ai.innerxp.lumo` when prod is stood up. The listing is not public, so the button
-   installs for signed-in testers only and answers *not found* to everyone else.
-2. **`APP_STORE_URL` is empty**, so the App Store button is hidden — there is no public listing.
-   The official store badges and Apple's Smart App Banner
-   (`<meta name="apple-itunes-app" content="app-id=…, app-argument=https://app.innerxp.ai/r/<code>">`)
-   come with the listings. The copy is dev copy: no frame draws this page.
+**Each store's button shows where it can install something**: Google Play everywhere but an iPhone
+or iPad, the App Store everywhere but Android. The *Open* button and the hint are unaffected.
+
+What is still to switch on, all of it in the `REFERRAL` block at the top of
+[`referral.html`](referral.html):
+
+1. **The App Store, at release.** `APP_STORE_LIVE` is `false` until version 1.0 of the prod app
+   (`6799005967`) is on sale: before that its listing answers 404, so the App Store button and the
+   banner stay off. Setting it to `true` turns both on. Until then an iPhone visitor without the
+   app sees only the sentence and *Open InnerXP* — beta testers install through TestFlight.
+2. **The Play listing is not public yet** (internal testing), so the Play button installs for
+   signed-in testers only and answers *not found* to everyone else. Nothing here changes when it
+   goes public.
+3. **Plain buttons stand in for the official store badges**, and the copy is dev copy: no frame
+   draws this page.
+
+The fonts are self-hosted from [`fonts/`](fonts/), as on the other pages, never Google Fonts.
 
 ## Deleting an account — `/delete-account`
 

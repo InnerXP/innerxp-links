@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050505">
+  <title>Konto löschen · Delete account – InnerXP</title>
+  <script>
+    // The language is chosen before the first paint, so the page never shows both and then
+    // drops one. Order: an explicit #de / #en or ?lang=, then the browser's own languages,
+    // then English. Without JavaScript nothing here runs and both languages stand one under
+    // the other, with the switch in the header as plain anchors.
+    (function () {
+      var langs = ['de', 'en'];
+      var pick = location.hash.slice(1).toLowerCase();
+      if (langs.indexOf(pick) < 0) {
+        var query = /[?&]lang=([a-z]{2})/i.exec(location.search);
+        pick = query ? query[1].toLowerCase() : '';
+      }
+      if (langs.indexOf(pick) < 0) {
+        var preferred = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        pick = 'en';
+        for (var i = 0; i < preferred.length; i++) {
+          var two = String(preferred[i]).slice(0, 2).toLowerCase();
+          if (langs.indexOf(two) >= 0) { pick = two; break; }
+        }
+      }
+      document.documentElement.setAttribute('data-lang', pick);
+      document.documentElement.lang = pick;
+    })();
+  </script>
+  <style>
+    /* The public account-deletion page Google Play asks for (KAN-188; spec Part 7).
+       It is drawn in the app's own look: the tokens mirror docs/DESIGN_SYSTEM.md in
+       innerxp-mobile, as auth/action.html and referral.html do, and the top of the page is
+       the app's Delete Account screen. No Figma frame draws this page.
+       The copy follows the app's own strings (app_de.arb / app_en.arb): every label in a chip
+       is the label on the screen the reader will tap. When those change, this changes too.
+       Fonts are self-hosted, never loaded from Google Fonts: that would send every visitor's
+       IP address to Google, which is a GDPR problem on exactly this page. */
+    @font-face { font-family: "Hanken Grotesk"; src: url("/fonts/HankenGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Hanken Grotesk"; src: url("/fonts/HankenGrotesk-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Space Grotesk"; src: url("/fonts/SpaceGrotesk-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Space Grotesk"; src: url("/fonts/SpaceGrotesk-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+    :root {
+      --bg: #050505;                                   /* bgPrimary */
+      --white: #FFFFFF;                                /* white — the danger CTA's label */
+      --surface: rgba(255,255,255,.05);                /* surface — glass fill */
+      --surface-hover: rgba(255,255,255,.08);          /* surfaceHover — OneIconButton's fill */
+      --gradient: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); /* gradient — the Settings row pill */
+      --border-subtle: rgba(255,255,255,.08);          /* borderSubtle */
+      --text-primary: rgba(255,255,255,.92);           /* textPrimary */
+      --text-secondary: rgba(255,255,255,.55);         /* textSecondary */
+      --sage: #55CF86;                                 /* accentSage */
+      --sage-surface-strong: rgba(85,207,134,.10);     /* sageSurfaceStrong */
+      --cyan: #00E0FF;                                 /* accentCyan — links */
+      --rose: #712835;                                 /* accentRose */
+      --delete-badge-surface: rgba(249,102,122,.10);   /* deleteBadgeSurface */
+      --radius-lg: 16px;                               /* AppRadius.lg — the glass card */
+      --radius-pill: 100px;                            /* AppRadius.pill */
+      --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* One language at a time once the script above has chosen; both without it. */
+    html[data-lang="de"] [data-only="en"],
+    html[data-lang="en"] [data-only="de"] { display: none !important; }
+    /* A link to #de or #en lands with the header still in view: with one language shown its
+       section starts right under the header, so the page does not move at all. */
+    main > section { scroll-margin-top: calc(76px + env(safe-area-inset-top)); }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-primary);
+      font: 400 14px/22px var(--font-body);            /* questBodyMd — HG 14 / 22 */
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: break-word;
+    }
+    /* A phone's column on every screen: 24 gutters (screenPaddingH), and on a wider screen
+       the 390 a phone frame is, centred. */
+    .page {
+      max-width: 438px;
+      margin: 0 auto;
+      padding: 0 max(24px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(24px, env(safe-area-inset-left));
+    }
+    a { color: var(--cyan); text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+    strong { font-weight: 600; }
+
+    /* ── Header: the 76 bar — the wordmark at 107, the language as OneSegmentedTabs ── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+      padding-top: env(safe-area-inset-top);
+    }
+    .logo { display: block; flex: none; }
+    .logo svg { display: block; width: 107px; height: auto; }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+    }
+    .tabs a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 12px;
+      background: var(--surface);
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      font: 500 12px/16.5px var(--font-display);
+      text-decoration: none;
+    }
+    .tabs a[aria-current="true"] {
+      background: var(--sage-surface-strong);
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+    .tabs a:focus-visible { border-radius: var(--radius-pill); }
+
+    /* ── The hero: the app's Delete Account screen — the rose disc, the title, the line ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 38px;                                /* accountCtaGap */
+    }
+    .badge {
+      display: grid;
+      place-items: center;
+      width: 48px;                                      /* noticeBadge */
+      height: 48px;
+      border-radius: 50%;
+      background: var(--delete-badge-surface);
+      border: 1px solid var(--rose);
+    }
+    .badge svg { display: block; width: 18px; height: 18px; fill: none; stroke: var(--rose); stroke-width: 1.4; stroke-linecap: round; }
+    h1 {
+      max-width: 309px;                                 /* accountHeadingMaxWidth */
+      margin: 22px 0 0;                                 /* deleteBadgeGap */
+      font: 700 24px/33px var(--font-display);          /* headingLg */
+      text-wrap: balance;
+    }
+    .lead {
+      max-width: 309px;
+      margin: 10px 0 0;                                 /* accountTitleGap */
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 20px;                                /* bodyMdRelaxed */
+      text-wrap: pretty;
+    }
+
+    /* ── The cards: OneGlassCard ── */
+    .cards { display: flex; flex-direction: column; gap: 16px; margin-top: 31px; } /* accountBlockGap */
+    .card {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font: 700 16px/20px var(--font-display);          /* titleSm */
+      letter-spacing: -.14px;
+    }
+    .card p { margin: 0 0 14px; }
+    .card > :last-child { margin-bottom: 0; }
+    .muted { color: var(--text-secondary); }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--text-secondary);
+      font: 400 12px/16px var(--font-body);             /* sectionEyebrow — HG 12 / 16, +1.2, upper case */
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    /* Numbered steps — the disc is the app's sage chip (sageSurfaceStrong behind a sage edge). */
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0 0 16px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      column-gap: 12px;
+      align-items: start;
+    }
+    .steps li::before {
+      content: counter(step);
+      content: counter(step) / "";                      /* the list already announces the number */
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      margin-top: -1px;
+      border-radius: 50%;
+      background: var(--sage-surface-strong);
+      border: 1px solid var(--sage);
+      color: var(--sage);
+      font: 700 12px/1 var(--font-display);
+    }
+
+    /* A label the reader will tap, drawn as the app draws it: a glass pill (OneSettingsRow). */
+    .ui {
+      display: inline-block;
+      padding: 0 9px;
+      background: var(--gradient);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      color: var(--text-primary);
+      font: 500 13px/18px var(--font-display);          /* 20 with its edge, inside the 22 line */
+      white-space: nowrap;
+    }
+    /* A header control, drawn as the app draws it: OneIconButton's glass circle, at the 22 of
+       the line it sits in. The negative margins keep it out of the line box, so the line keeps
+       its height whatever the font's metrics. */
+    .control {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      margin: -4px 1px;
+      vertical-align: middle;
+      background: var(--surface-hover);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50%;
+      color: var(--text-primary);
+    }
+    .control svg { display: block; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Buttons — OneButton: the danger CTA (rose fill, white label) and the small outline pair. */
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 55px;                                 /* buttonHeightLarge */
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      font: 700 16px/22px var(--font-display);          /* button */
+      text-align: center;
+      text-decoration: none;
+      transition: transform .1s ease;
+    }
+    .button:active { transform: scale(.98); }           /* pressScale */
+    .button:focus-visible { border-radius: var(--radius-pill); }
+    .button-danger { background: var(--rose); color: var(--white); }
+    .button-outline {
+      min-height: 44px;                                 /* buttonHeightSmall */
+      padding: 0 12px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+    /* Side by side where both labels fit on one line; one under the other where they do not. */
+    .button-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 0 0 16px; }
+    .button-row .button { padding: 0 10px; white-space: nowrap; }
+    /* OneButton's prefix glyph (iconMd, 8 before the label), and OneLinkRow's external mark. */
+    .button-glyph { flex: none; width: 18px; height: 18px; margin-right: 8px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+    .button-outline .button-glyph { width: 14px; height: 14px; margin: 0 0 0 8px; color: var(--text-secondary); }
+    @media (prefers-reduced-motion: reduce) { .button { transition: none; } .button:active { transform: none; } }
+
+    /* What is deleted — a list, its bullet the app's 6px dot (OneBadgeDot) in sage. */
+    .list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .list li { position: relative; padding-left: 18px; }
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 40px;
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      line-height: 18px;
+      text-align: center;
+    }
+    footer p { margin: 0; }
+    footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 8px; }
+    footer a { text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 359px) {
+      .page { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+      .card { padding: 16px; }
+      h1 { font-size: 22px; line-height: 29px; }
+      .button-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- The app's own glyphs (innerxp-mobile assets/icons/), so a reader sees the controls they
+         will tap: the profile button, the gear, the e-mail mark, the external-link mark. -->
+    <symbol id="icon-account" viewBox="0 0 18 18"><path d="M14.25 15.75V14.25C14.25 13.4544 13.9339 12.6913 13.3713 12.1287C12.8087 11.5661 12.0456 11.25 11.25 11.25H6.75C5.95435 11.25 5.19129 11.5661 4.62868 12.1287C4.06607 12.6913 3.75 13.4544 3.75 14.25V15.75" stroke-width="1.3125"/><path d="M9 8.25C10.6569 8.25 12 6.90685 12 5.25C12 3.59315 10.6569 2.25 9 2.25C7.34315 2.25 6 3.59315 6 5.25C6 6.90685 7.34315 8.25 9 8.25Z" stroke-width="1.3125"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 18 18"><path d="M7.25372 3.10199C7.29505 2.66725 7.49697 2.26353 7.82005 1.9697C8.14313 1.67588 8.56414 1.51306 9.00085 1.51306C9.43755 1.51306 9.85857 1.67588 10.1816 1.9697C10.5047 2.26353 10.7066 2.66725 10.748 3.10199C10.7728 3.38283 10.8649 3.65356 11.0166 3.89125C11.1682 4.12894 11.3749 4.3266 11.6191 4.4675C11.8633 4.6084 12.1378 4.68839 12.4195 4.70071C12.7012 4.71302 12.9817 4.65729 13.2372 4.53824C13.6341 4.35808 14.0837 4.33201 14.4987 4.46511C14.9137 4.59821 15.2643 4.88095 15.4824 5.25832C15.7004 5.63569 15.7702 6.08067 15.6782 6.50667C15.5862 6.93267 15.339 7.3092 14.9847 7.56299C14.754 7.72488 14.5657 7.93995 14.4357 8.19001C14.3056 8.44007 14.2378 8.71777 14.2378 8.99962C14.2378 9.28146 14.3056 9.55916 14.4357 9.80922C14.5657 10.0593 14.754 10.2744 14.9847 10.4362C15.339 10.69 15.5862 11.0666 15.6782 11.4926C15.7702 11.9186 15.7004 12.3635 15.4824 12.7409C15.2643 13.1183 14.9137 13.401 14.4987 13.5341C14.0837 13.6672 13.6341 13.6412 13.2372 13.461C12.9817 13.3419 12.7012 13.2862 12.4195 13.2985C12.1378 13.3108 11.8633 13.3908 11.6191 13.5317C11.3749 13.6726 11.1682 13.8703 11.0166 14.108C10.8649 14.3457 10.7728 14.6164 10.748 14.8972C10.7066 15.332 10.5047 15.7357 10.1816 16.0295C9.85857 16.3234 9.43755 16.4862 9.00085 16.4862C8.56414 16.4862 8.14313 16.3234 7.82005 16.0295C7.49697 15.7357 7.29505 15.332 7.25372 14.8972C7.22893 14.6163 7.1368 14.3455 6.98512 14.1077C6.83345 13.8699 6.6267 13.6722 6.3824 13.5313C6.13809 13.3904 5.86342 13.3104 5.58166 13.2982C5.29989 13.2859 5.01932 13.3418 4.76372 13.461C4.36689 13.6412 3.91722 13.6672 3.50222 13.5341C3.08723 13.401 2.7366 13.1183 2.51859 12.7409C2.30057 12.3635 2.23076 11.9186 2.32274 11.4926C2.41473 11.0666 2.66192 10.69 3.01622 10.4362C3.24694 10.2744 3.43527 10.0593 3.56529 9.80922C3.69531 9.55916 3.76319 9.28146 3.76319 8.99962C3.76319 8.71777 3.69531 8.44007 3.56529 8.19001C3.43527 7.93995 3.24694 7.72488 3.01622 7.56299C2.66242 7.30908 2.41566 6.93269 2.3239 6.50698C2.23214 6.08127 2.30193 5.63665 2.51971 5.25953C2.73749 4.88241 3.08771 4.59972 3.50229 4.46642C3.91687 4.33312 4.36621 4.35872 4.76297 4.53824C5.01854 4.65729 5.29903 4.71302 5.5807 4.70071C5.86237 4.68839 6.13692 4.6084 6.38113 4.4675C6.62533 4.3266 6.83199 4.12894 6.98362 3.89125C7.13525 3.65356 7.22738 3.38283 7.25222 3.10199"/><path d="M9 11.25C10.2426 11.25 11.25 10.2426 11.25 9C11.25 7.75736 10.2426 6.75 9 6.75C7.75736 6.75 6.75 7.75736 6.75 9C6.75 10.2426 7.75736 11.25 9 11.25Z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 12 12"><path d="M11 3.29883L6.5045 6.16233C6.35195 6.25093 6.17867 6.29761 6.00225 6.29761C5.82583 6.29761 5.65255 6.25093 5.5 6.16233L1 3.29883"/><path d="M10 1.79883H2C1.44772 1.79883 1 2.24654 1 2.79883V8.79883C1 9.35111 1.44772 9.79883 2 9.79883H10C10.5523 9.79883 11 9.35111 11 8.79883V2.79883C11 2.24654 10.5523 1.79883 10 1.79883Z"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 14 14"><path d="M8.75 1.75H12.25V5.25" stroke-width="1.16667"/><path d="M5.83301 8.16667L12.2497 1.75" stroke-width="1.16667"/><path d="M10.5 7.58333V11.0833C10.5 11.3928 10.3771 11.6895 10.1583 11.9083C9.9395 12.1271 9.64275 12.25 9.33333 12.25H2.91667C2.60725 12.25 2.3105 12.1271 2.09171 11.9083C1.87292 11.6895 1.75 11.3928 1.75 11.0833V4.66667C1.75 4.35725 1.87292 4.0605 2.09171 3.84171C2.3105 3.62292 2.60725 3.5 2.91667 3.5H6.41667" stroke-width="1.16667"/></symbol>
+  </svg>
+
+  <div class="page">
+    <header>
+      <a class="logo" href="https://innerxp.ai" aria-label="InnerXP"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290.1 68.5" aria-hidden="true" focusable="false"><path fill="#55CF86" d="M31.65 67.79C26.44 67.36 21.25 65.68 16.76 62.95C8.48 57.93 2.6 49.19 1.11 39.69C0.91 38.46 0.7 36.49 0.75 36.42C0.77 36.4 1.11 37.08 1.53 37.92C4.84 44.67 10.97 49.45 18.3 50.98C21.26 51.6 24.71 51.62 27.75 51.04C32.23 50.18 36.5 47.93 39.88 44.66C43.62 41.03 46.04 36.42 46.91 31.25C47.17 29.68 47.26 26.85 47.11 25.2C46.16 15.36 39.31 7.04 29.9 4.32C27.56 3.64 25.59 3.36 23.03 3.36C22.03 3.36 21.22 3.35 21.23 3.34C21.24 3.33 21.72 3.13 22.28 2.91C24.47 2.04 27.27 1.33 30.1 0.93C31.9 0.68 36.52 0.68 38.4 0.93C45.42 1.89 51.59 4.73 56.75 9.38C63.01 15.01 66.91 22.81 67.7 31.25C67.84 32.83 67.82 36.12 67.65 37.73C66.83 45.51 63.48 52.52 57.95 58.05C51.06 64.95 41.25 68.58 31.65 67.79ZM215.4 54.44C215.4 54.41 216.29 53.14 217.38 51.62C218.47 50.09 220.86 46.73 222.7 44.15C224.54 41.56 227.2 37.82 228.63 35.82C230.05 33.82 231.2 32.13 231.17 32.07C231.13 31.97 217.76 13.2 216.43 11.38L216.08 10.9L220.37 10.9L224.65 10.91L225.7 12.42C226.28 13.26 227.74 15.34 228.95 17.05C230.16 18.77 232.23 21.71 233.55 23.58C234.87 25.46 235.97 27 236 27C236.03 26.99 236.93 25.7 238 24.13C239.8 21.48 243.48 16.1 245.99 12.42L247.04 10.9L251.07 10.9C254.28 10.9 255.1 10.93 255.04 11.03C254.99 11.09 254.08 12.41 253.01 13.95C249.7 18.7 246.24 23.67 243.35 27.83L240.59 31.81L242.85 35.18C244.1 37.03 246.33 40.35 247.82 42.55C253.5 50.96 255.8 54.38 255.8 54.44C255.8 54.47 253.93 54.5 251.65 54.5L247.49 54.5L245.16 50.98C243.88 49.04 241.29 45.11 239.4 42.25C237.52 39.39 235.94 37.01 235.9 36.97C235.86 36.92 234.93 38.16 233.83 39.72C229.95 45.21 226.32 50.37 224.89 52.42L223.45 54.49L219.43 54.5C217.21 54.5 215.4 54.47 215.4 54.44ZM258.7 32.7L258.7 10.89L268.12 10.93C277.49 10.96 277.56 10.96 278.55 11.19C281.5 11.85 283.75 13.04 285.65 14.95C287.51 16.8 288.59 18.76 289.15 21.3C289.4 22.43 289.47 25.59 289.27 26.86C288.8 29.78 287.61 32.09 285.56 34.07C283.22 36.34 280.14 37.68 276.58 38C275.96 38.05 273.3 38.1 270.68 38.1L265.9 38.1L265.9 46.3L265.9 54.5L262.3 54.5L258.7 54.5L258.7 32.7ZM20.73 47.6C17.15 47.15 13.61 45.7 10.75 43.51C9.94 42.89 8.11 41.11 7.4 40.25C5.99 38.53 4.63 36.08 3.91 33.94C1.47 26.75 3.23 18.83 8.45 13.41C10.3 11.49 11.95 10.28 14.25 9.15C17.11 7.75 19.91 7.1 23.15 7.1C26.3 7.1 29.15 7.74 31.85 9.05C34.03 10.11 35.52 11.14 37.23 12.8C39.1 14.59 40.33 16.3 41.44 18.61C42.51 20.84 43.22 23.36 43.35 25.45L43.41 26.35L42.95 25.4C40.84 21.07 36.87 18.07 32.15 17.24C30.02 16.87 27.38 17.07 25.25 17.76C18.58 19.92 14.31 26.69 15.25 33.6C15.83 37.91 18.18 41.61 21.85 44C24.01 45.4 26.42 46.16 29.08 46.27C29.81 46.3 30.37 46.36 30.33 46.41C30.18 46.56 27.89 47.2 26.77 47.41C25.5 47.65 22 47.76 20.73 47.6ZM28.14 42.45C23.82 41.78 20.36 38.68 19.19 34.41C18.89 33.33 18.81 30.89 19.04 29.66C20.04 24.33 24.85 20.56 30.29 20.83C34.08 21.02 37.51 23.17 39.34 26.51C40.2 28.07 40.6 29.74 40.61 31.68C40.61 34.01 40.1 35.75 38.85 37.67C36.57 41.17 32.26 43.09 28.14 42.45ZM277 31.51C277.41 31.39 278.11 31.1 278.55 30.88C279.61 30.33 280.89 29.07 281.43 28.03C282.59 25.81 282.53 22.74 281.28 20.62C281.1 20.3 280.58 19.68 280.14 19.23C279.46 18.55 279.17 18.34 278.39 17.97C276.67 17.14 276.73 17.15 271 17.15L265.95 17.15L265.92 24.48L265.9 31.81L271.07 31.78C276.11 31.74 276.27 31.73 277 31.51Z"/><path fill="#FFFFFF" d="M175.15 55.1C168.95 54.58 163.75 50.63 161.76 44.91C161.12 43.09 160.95 41.95 160.95 39.55C160.95 37.15 161.12 36.01 161.76 34.19C164.29 26.91 171.89 22.68 179.59 24.26C184.58 25.28 188.73 29.27 190.08 34.35C190.7 36.68 190.8 39.57 190.34 41.83L190.28 42.1L179.14 42.1C169.96 42.1 168 42.12 168 42.23C168 42.31 168.11 42.69 168.25 43.09C169.43 46.57 172.64 48.7 176.69 48.7C179.51 48.7 181.97 47.75 183.94 45.91L184.32 45.55L186.46 47.75C187.64 48.95 188.6 49.97 188.6 50.01C188.6 50.05 188.25 50.44 187.81 50.87C184.73 53.93 180.02 55.5 175.15 55.1ZM85.8 32.7L85.8 10.9L89.4 10.9L93 10.9L93 32.7L93 54.5L89.4 54.5L85.8 54.5L85.8 32.7ZM99.02 39.58L99.05 24.65L102.47 24.62L105.9 24.6L105.9 26.2C105.9 27.08 105.93 27.8 105.96 27.8C106 27.8 106.38 27.46 106.82 27.05C108.69 25.26 110.94 24.27 113.75 23.99C116.33 23.74 118.81 24.34 120.91 25.72C123.61 27.5 125.49 30.23 126.26 33.5C126.42 34.19 126.44 35.1 126.47 44.38L126.51 54.5L123.06 54.5L119.61 54.5L119.58 45.23C119.55 36.72 119.53 35.9 119.37 35.35C118.62 32.8 116.8 31.06 114.37 30.56C111.15 29.89 107.96 31.34 106.65 34.05C105.93 35.54 105.96 35.03 105.93 45.27L105.89 54.5L102.45 54.5L99 54.5L99.02 39.58ZM130.92 39.58L130.95 24.65L134.38 24.62L137.8 24.6L137.8 26.2C137.8 27.08 137.82 27.8 137.85 27.8C137.87 27.8 138.19 27.51 138.55 27.16C140.19 25.56 142.37 24.48 144.74 24.08C145.86 23.89 147.99 23.94 149.1 24.17C152.98 24.99 156.27 28 157.69 32.04C158.31 33.79 158.3 33.65 158.3 44.56L158.3 54.5L154.9 54.5L151.5 54.5L151.5 45.98C151.5 41.29 151.45 37.01 151.4 36.47C151.06 33.03 148.61 30.64 145.2 30.43C141.72 30.22 139.06 32 138.09 35.2L137.86 35.95L137.82 45.23L137.79 54.5L134.35 54.5L130.9 54.5L130.92 39.58ZM193.6 39.55L193.6 24.6L197.05 24.6L200.49 24.6L200.52 26.09L200.55 27.58L201.1 26.92C202.52 25.22 204.54 24.25 207.15 23.99C210.36 23.68 213 24.6 215.14 26.79L215.73 27.39L213.5 29.69C212.28 30.96 211.25 32 211.22 32C211.2 32 210.98 31.82 210.75 31.61C209.81 30.74 208.85 30.45 207 30.46C205.82 30.46 205.55 30.5 204.85 30.73C203.57 31.15 202.49 31.92 201.8 32.91C201.31 33.6 201.05 34.2 200.77 35.25C200.56 36.03 200.56 36.24 200.53 45.27L200.49 54.5L197.05 54.5L193.6 54.5L193.6 39.55ZM183.8 36.27C183.8 35.91 183.36 34.69 182.93 33.88C182.37 32.8 181.2 31.66 180.1 31.12C178.89 30.52 178.27 30.39 176.59 30.33C174.48 30.25 173.12 30.56 171.57 31.47C169.99 32.4 168.42 34.5 168.05 36.18L167.98 36.5L175.89 36.5L183.8 36.5L183.8 36.27Z"/></svg></a>
+      <nav class="tabs" aria-label="Sprache · Language">
+        <a href="#de" lang="de" hreflang="de" data-lang="de">Deutsch</a>
+        <a href="#en" lang="en" hreflang="en" data-lang="en">English</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="de" lang="de" data-only="de">
+        <div class="hero">
+          <div class="badge" aria-hidden="true"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5"/><path d="M13.6 4.4 4.4 13.6"/></svg></div>
+          <h1>Dein InnerXP-Konto löschen</h1>
+          <p class="lead">Du kannst dein Konto jederzeit löschen – in der App oder per E-Mail. Das ist endgültig. LUMOs Erinnerung an dich verblasst.</p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h2>In der App</h2>
+            <ol class="steps">
+              <li><span>Öffne InnerXP und tippe oben rechts auf den Profil-Button <span class="control" aria-hidden="true"><svg><use href="#icon-account"/></svg></span>.</span></li>
+              <li><span>Tippe im Profil oben rechts auf das Zahnrad <span class="control" aria-hidden="true"><svg><use href="#icon-settings"/></svg></span>. Die <span class="ui">Einstellungen</span> öffnen sich.</span></li>
+              <li><span>Tippe auf <span class="ui">Datenschutz &amp; Sicherheit</span> und dann auf <span class="ui">Konto löschen</span>.</span></li>
+              <li><span>Gib <span class="ui">LÖSCHEN</span> ein und tippe auf <span class="ui">Konto löschen</span>. Liegt deine letzte Anmeldung eine Weile zurück, bittet dich die App vorher zu bestätigen, dass du es bist.</span></li>
+            </ol>
+            <p>Dein Konto und deine Daten werden sofort gelöscht.</p>
+            <p class="muted">Vorher kannst du dir an derselben Stelle unter <span class="ui">Meine Daten exportieren</span> eine Kopie deiner Daten speichern.</p>
+          </div>
+
+          <div class="card">
+            <h2>Ohne die App</h2>
+            <p>Schreib an <a href="mailto:hello@innerxp.ai?subject=Konto%20l%C3%B6schen">hello@innerxp.ai</a> mit dem Betreff „Konto löschen“. Schick die E-Mail von der Adresse deines Kontos oder nenn uns die Adresse, mit der du dich anmeldest.</p>
+            <p>Wir löschen dein Konto spätestens innerhalb eines Monats und bestätigen es dir per E-Mail.</p>
+            <a class="button button-danger" href="mailto:hello@innerxp.ai?subject=Konto%20l%C3%B6schen&amp;body=Bitte%20l%C3%B6scht%20mein%20InnerXP-Konto%20und%20alle%20zugeh%C3%B6rigen%20Daten.%0A%0AE-Mail-Adresse%20meines%20Kontos%3A%20"><svg class="button-glyph" aria-hidden="true"><use href="#icon-mail"/></svg>Löschung anfragen</a>
+          </div>
+
+          <div class="card">
+            <h2>Was gelöscht wird</h2>
+            <p>Dein Konto und alles, was du in InnerXP angelegt hast:</p>
+            <ul class="list">
+              <li>dein Profil und deine Anmeldedaten</li>
+              <li>deine Gespräche mit LUMO</li>
+              <li>dein Journal und deine Notizen</li>
+              <li>deine Stimmungs- und WHO-5-Angaben</li>
+              <li>deine Quests und dein Fortschritt</li>
+              <li>was LUMO sich über dich gemerkt hat</li>
+              <li>deine Einladungen</li>
+              <li>deine Kaufhistorie bei uns</li>
+            </ul>
+            <p class="muted">Die Löschung ist endgültig. Wir können dein Konto nicht wiederherstellen.</p>
+          </div>
+
+          <div class="card">
+            <h2>Was nicht gelöscht wird</h2>
+            <p><strong>Dein Abo endet nicht von selbst.</strong> Ein laufendes Abo kündigst du in den Abo-Einstellungen von Apple oder Google. Die Zahlungsdaten liegen dort, nicht bei uns.</p>
+            <p class="eyebrow">Abo verwalten</p>
+            <div class="button-row">
+              <a class="button button-outline" href="https://apps.apple.com/account/subscriptions">App Store<svg class="button-glyph" aria-hidden="true"><use href="#icon-external"/></svg></a>
+              <a class="button button-outline" href="https://play.google.com/store/account/subscriptions">Google Play<svg class="button-glyph" aria-hidden="true"><use href="#icon-external"/></svg></a>
+            </div>
+            <p class="muted">Kopien in Sicherungen und Systemprotokollen werden mit deren regulärer Löschfrist entfernt.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="en" lang="en" data-only="en">
+        <div class="hero">
+          <div class="badge" aria-hidden="true"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5"/><path d="M13.6 4.4 4.4 13.6"/></svg></div>
+          <h1>Delete your InnerXP account</h1>
+          <p class="lead">You can delete your account at any time, in the app or by e-mail. This is permanent. LUMO’s memory of you will fade.</p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h2>In the app</h2>
+            <ol class="steps">
+              <li><span>Open InnerXP and tap the profile button <span class="control" aria-hidden="true"><svg><use href="#icon-account"/></svg></span> in the top right corner.</span></li>
+              <li><span>On your profile, tap the gear <span class="control" aria-hidden="true"><svg><use href="#icon-settings"/></svg></span> in the top right. <span class="ui">Settings</span> opens.</span></li>
+              <li><span>Tap <span class="ui">Privacy &amp; Security</span>, then <span class="ui">Delete account</span>.</span></li>
+              <li><span>Type <span class="ui">DELETE</span> and tap <span class="ui">Delete Account</span>. If you last signed in a while ago, the app first asks you to confirm it’s you.</span></li>
+            </ol>
+            <p>Your account and your data are deleted right away.</p>
+            <p class="muted">Before you do, you can save a copy of your data in the same place, under <span class="ui">Export my data</span>.</p>
+          </div>
+
+          <div class="card">
+            <h2>Without the app</h2>
+            <p>Write to <a href="mailto:hello@innerxp.ai?subject=Delete%20my%20account">hello@innerxp.ai</a> with the subject “Delete my account”. Send it from your account’s e-mail address, or tell us the address you sign in with.</p>
+            <p>We delete your account within one month at the latest and confirm it by e-mail.</p>
+            <a class="button button-danger" href="mailto:hello@innerxp.ai?subject=Delete%20my%20account&amp;body=Please%20delete%20my%20InnerXP%20account%20and%20all%20its%20data.%0A%0AMy%20account%27s%20e-mail%20address%3A%20"><svg class="button-glyph" aria-hidden="true"><use href="#icon-mail"/></svg>Request deletion</a>
+          </div>
+
+          <div class="card">
+            <h2>What is deleted</h2>
+            <p>Your account and everything you created in InnerXP:</p>
+            <ul class="list">
+              <li>your profile and your sign-in details</li>
+              <li>your conversations with LUMO</li>
+              <li>your journal and notes</li>
+              <li>your mood and WHO-5 answers</li>
+              <li>your quests and progress</li>
+              <li>what LUMO remembered about you</li>
+              <li>your invitations</li>
+              <li>your purchase history with us</li>
+            </ul>
+            <p class="muted">Deletion is permanent. We can’t restore your account.</p>
+          </div>
+
+          <div class="card">
+            <h2>What is not deleted</h2>
+            <p><strong>Your subscription does not end by itself.</strong> Cancel an active subscription in your Apple or Google subscription settings. Payment data is held there, not by us.</p>
+            <p class="eyebrow">Manage subscription</p>
+            <div class="button-row">
+              <a class="button button-outline" href="https://apps.apple.com/account/subscriptions">App Store<svg class="button-glyph" aria-hidden="true"><use href="#icon-external"/></svg></a>
+              <a class="button button-outline" href="https://play.google.com/store/account/subscriptions">Google Play<svg class="button-glyph" aria-hidden="true"><use href="#icon-external"/></svg></a>
+            </div>
+            <p class="muted">Copies in backups and system logs are removed on those systems’ regular deletion schedule.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>InnerXP GmbH · Unterer Sandweg 4 · 85139 Wettstetten</p>
+      <nav aria-label="InnerXP">
+        <a href="/privacy#de" data-only="de" lang="de">Datenschutz</a>
+        <a href="/terms#de" data-only="de" lang="de">Nutzungsbedingungen</a>
+        <a href="/privacy#en" data-only="en" lang="en">Privacy</a>
+        <a href="/terms#en" data-only="en" lang="en">Terms</a>
+        <a href="mailto:hello@innerxp.ai">hello@innerxp.ai</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var root = document.documentElement;
+      var tabs = document.querySelectorAll('.tabs a[data-lang]');
+      var titles = { de: 'Konto löschen – InnerXP', en: 'Delete account – InnerXP' };
+
+      function show(lang) {
+        if (!titles[lang]) return;
+        root.setAttribute('data-lang', lang);
+        root.lang = lang;
+        document.title = titles[lang];
+        for (var i = 0; i < tabs.length; i++) {
+          if (tabs[i].getAttribute('data-lang') === lang) tabs[i].setAttribute('aria-current', 'true');
+          else tabs[i].removeAttribute('aria-current');
+        }
+      }
+
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener('click', function (event) {
+          // A switch, not a jump: the page stays where it is and the URL keeps the choice.
+          event.preventDefault();
+          var lang = this.getAttribute('data-lang');
+          show(lang);
+          if (history.replaceState) history.replaceState(null, '', '#' + lang);
+        });
+      }
+      window.addEventListener('hashchange', function () { show(location.hash.slice(1).toLowerCase()); });
+
+      show(root.getAttribute('data-lang'));
+    })();
+  </script>
+</body>
+</html>

@@ -1,8 +1,9 @@
 # innerxp-links
 
 App/Universal Link association files for **app.innerxp.ai**, the result page behind the auth
-links, the Resonance Link's fallback page, and the Sign in with Apple return hop Android needs. Netlify deploys this repository on push to
-`main`; the site serves nothing else.
+links, the Resonance Link's fallback page, the Sign in with Apple return hop Android needs, and the
+public pages the stores link to — the terms, the privacy policy and the account-deletion page.
+Netlify deploys this repository on push to `main`; the site serves nothing else.
 
 The host exists so that a Firebase auth action link —
 `https://app.innerxp.ai/auth/action?mode=…&oobCode=…` — opens the InnerXP app instead of a
@@ -118,6 +119,38 @@ Two things are deliberately unfinished:
    (`<meta name="apple-itunes-app" content="app-id=…, app-argument=https://app.innerxp.ai/r/<code>">`)
    come with the listings. The copy is dev copy: no frame draws this page.
 
+## Deleting an account — `/delete-account`
+
+The public page Google Play requires of an app that lets people create an account
+([KAN-188](https://innerxp.atlassian.net/browse/KAN-188)): how to delete the account in the app,
+how to ask for it without the app, what is deleted and what is not. The prod app's Data safety
+form links `https://app.innerxp.ai/delete-account`. Spec Part 7 names `innerxp.ai/delete-account`,
+which is the landing page's host, not this one — a redirect there is the landing page's to add.
+
+Served by [`delete-account.html`](delete-account.html). Netlify answers `/delete-account` with the
+file itself — a 200, no redirect — as it does `/terms` and `/privacy`.
+
+- **It is drawn in the app's look**, like `auth/action.html` and `referral.html`: the tokens mirror
+  `docs/DESIGN_SYSTEM.md` in the mobile repo, the top of the page is the app's Delete Account
+  screen, and the steps show the two header glyphs and the labels the reader will actually tap.
+  No frame draws it.
+- **Every label in a chip is the app's own string** — `settingsPrivacy`, `dataPrivacyDeleteTitle`,
+  `deleteAccountConfirmWord`, `deleteAccountCta`, `dataPrivacyExportTitle` in `app_de.arb` /
+  `app_en.arb`. When the app renames one, this page changes with it.
+- **What it says is deleted is what `DELETE /v1/me/data` deletes**: the account row and every table
+  that cascades from it, the stored replies, the billing events, then the Firebase identity — in
+  the one call the app makes when the user confirms, which is why the page says *right away*. The
+  one month for an e-mail request is the GDPR's outer limit (Art. 12(3)). The backup and log line is
+  general on purpose: the periods are legal's to state.
+- **One language at a time.** A script in `<head>` picks it before the first paint — `#de` / `#en`,
+  then `?lang=`, then the browser's languages, then English — and the switch in the header changes
+  it in place. Without JavaScript both languages stand one under the other and the switch is two
+  anchors.
+- **The fonts are self-hosted**, never Google Fonts. `fonts/SpaceGrotesk-Bold.woff2` is the
+  `wght` 700 instance of the app's own variable font (`assets/fonts/SpaceGrotesk-Variable.ttf`,
+  version 2.000 like the Medium file), cut with fontTools to the character set
+  `SpaceGrotesk-Medium.woff2` carries.
+
 ## Sign in with Apple on Android — `/auth/apple/callback`
 
 Served by [`netlify/functions/apple-callback.mjs`](netlify/functions/apple-callback.mjs), the one
@@ -188,6 +221,7 @@ curl -sI https://app.innerxp.ai/.well-known/assetlinks.json               # 200,
 curl -sI https://app.innerxp.ai/.well-known/apple-app-site-association    # same, and lists /r/*
 curl -sI https://app.innerxp.ai/r/aurora-42 | grep -iE '^(HTTP|location)'  # 302 → https://get.innerxp.ai/r/aurora-42
 curl -s -o /dev/null -w '%{http_code}\n' https://get.innerxp.ai/r/aurora-42   # 200, the fallback page
+curl -s -o /dev/null -w '%{http_code}\n' https://app.innerxp.ai/delete-account   # 200, the deletion page
 
 # The Apple callback: a valid state redirects, an unknown one refuses
 curl -si -X POST https://app.innerxp.ai/auth/apple/callback \

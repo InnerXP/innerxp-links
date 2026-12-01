@@ -7,11 +7,13 @@
 <meta name="color-scheme" content="dark">
 <title>InnerXP</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-
 <style>
+/* Self-hosted, like every other page here: a font from Google's CDN hands each visitor's
+   IP address to Google. Only the three faces this page sets are declared. */
+@font-face{font-family:'Hanken Grotesk';src:url('/fonts/HankenGrotesk-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/fonts/SpaceGrotesk-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/fonts/SpaceGrotesk-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+
 /* Tokens mirror docs/DESIGN_SYSTEM.md in innerxp-mobile. Keep the two in agreement:
    this page is the web half of screens 4.3 / 4.6 / 4.7 and must not drift from them. */
 :root{

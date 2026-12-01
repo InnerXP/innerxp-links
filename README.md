@@ -77,6 +77,13 @@ page uses whichever project sent the mail and needs no key of its own. The hardc
 exists only so the page can be opened by hand for testing, and points at the dev project — refresh
 or drop it once the apps are re-registered under `ai.innerxp.lumo*`.
 
+**The fonts are self-hosted**, like every other page here: until 2026-12-01 this page loaded them
+from Google Fonts, which hands each visitor's IP address to Google and would have had to be named
+in the privacy policy. It sets three faces — Hanken Grotesk 400, Space Grotesk 400 and 700 — and
+declares only those. `fonts/SpaceGrotesk-Regular.woff2` came with it, cut the way the Bold file was
+(see *Deleting an account*): the `wght` 400 instance of the app's variable font, subset to
+`SpaceGrotesk-Medium.woff2`'s character set.
+
 ## The Resonance Link — `/r/<code>`
 
 An invitation (spec 3.8 *Referral*, KAN-84): `https://app.innerxp.ai/r/<code>`. Where the app is

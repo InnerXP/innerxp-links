@@ -141,7 +141,7 @@ What is still to switch on, all of it in the `REFERRAL` block at the top of
 1. **The App Store, at release.** `APP_STORE_LIVE` is `false` until version 1.0 of the prod app
    (`6799005967`) is on sale: before that its listing answers 404, so the App Store button and the
    banner stay off. Setting it to `true` turns both on. Until then an iPhone visitor without the
-   app sees only the sentence and *Open InnerXP* — beta testers install through TestFlight.
+   app sees only the sentence and *Open Jumy* — beta testers install through TestFlight.
 2. **The Play listing is not public yet** (internal testing), so the Play button installs for
    signed-in testers only and answers *not found* to everyone else. Nothing here changes when it
    goes public.

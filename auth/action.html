@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
-<title>InnerXP</title>
+<title>Jumy</title>
 
 <style>
 /* Self-hosted, like every other page here: a font from Google's CDN hands each visitor's
@@ -193,9 +193,9 @@ footer span{color:var(--border-subtle)}
     en: {
       loading:      { title: 'One moment',          body: 'Confirming your link.' },
       verified:     { title: 'Email verified',      body: 'Sign in to continue.' },
-      expired:      { title: 'Link expired',        body: 'That link has expired or was already used. Open InnerXP and request a new one.' },
+      expired:      { title: 'Link expired',        body: 'That link has expired or was already used. Open Jumy and request a new one.' },
       resetDone:    { title: 'Password updated',    body: 'Your orbit is secure. Sign in to continue.' },
-      failed:       { title: 'Something went wrong', body: "We couldn't complete that. Open InnerXP and try again." },
+      failed:       { title: 'Something went wrong', body: "We couldn't complete that. Open Jumy and try again." },
       resetTitle:   'Set new password',
       resetBody:    'Choose a password to secure your orbit.',
       password:     'Password',
@@ -211,9 +211,9 @@ footer span{color:var(--border-subtle)}
     de: {
       loading:      { title: 'Einen Moment',        body: 'Wir prüfen deinen Link.' },
       verified:     { title: 'E-Mail bestätigt',    body: 'Melde dich an, um fortzufahren.' },
-      expired:      { title: 'Link abgelaufen',     body: 'Dieser Link ist abgelaufen oder wurde bereits verwendet. Öffne InnerXP und fordere einen neuen an.' },
+      expired:      { title: 'Link abgelaufen',     body: 'Dieser Link ist abgelaufen oder wurde bereits verwendet. Öffne Jumy und fordere einen neuen an.' },
       resetDone:    { title: 'Passwort aktualisiert', body: 'Dein Orbit ist sicher. Melde dich an, um fortzufahren.' },
-      failed:       { title: 'Etwas ist schiefgelaufen', body: 'Wir konnten das nicht abschließen. Öffne InnerXP und versuche es erneut.' },
+      failed:       { title: 'Etwas ist schiefgelaufen', body: 'Wir konnten das nicht abschließen. Öffne Jumy und versuche es erneut.' },
       resetTitle:   'Neues Passwort festlegen',
       resetBody:    'Wähle ein Passwort, um deinen Orbit zu sichern.',
       password:     'Passwort',
@@ -295,14 +295,14 @@ footer span{color:var(--border-subtle)}
       el('p', { class: 'body' }, copy.body)
     );
     document.documentElement.lang = lang;
-    document.title = copy.title + ' · InnerXP';
+    document.title = copy.title + ' · Jumy';
   }
 
   function resetForm(error) {
     lastRender = function () { resetForm(error); };
     var c = t();
     document.documentElement.lang = lang;
-    document.title = c.resetTitle + ' · InnerXP';
+    document.title = c.resetTitle + ' · Jumy';
 
     var form = el('form', { novalidate: 'novalidate' });
     var fields = {};

@@ -51,7 +51,7 @@ export default async (request) => {
     return problem(
       400,
       'Unknown application',
-      'This sign-in request did not come from an InnerXP build, or it named an application this endpoint does not serve.',
+      'This sign-in request did not come from a Jumy build, or it named an application this endpoint does not serve.',
     );
   }
 

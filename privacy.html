@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#050505">
-  <title>Datenschutz · Privacy – InnerXP</title>
+  <title>Datenschutz · Privacy – Jumy</title>
   <style>
     /* Fonts: please self-host (woff2 next to this file). Do NOT load from Google Fonts —
        that sends visitors' IP addresses to Google, which is a GDPR problem on exactly this page. */
@@ -32,6 +32,13 @@
     p { margin: 0 0 14px; }
     strong { font-weight: 600; }
     a { color: var(--link); }
+    ul { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 0 0 6px; }
+    .table-wrap { overflow-x: auto; margin: 0 0 14px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); }
+    th { font-weight: 600; color: var(--text); }
+    .stand { color: var(--muted); font-size: 14px; }
     footer { padding-top: 24px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
   </style>
 </head>
@@ -42,24 +49,201 @@
   </header>
   <main>
     <section id="de" lang="de">
-      <h1>Datenschutzerklärung für die App InnerXP</h1>
-      <p>Diese Seite wird gerade überarbeitet. Die vollständige Datenschutzerklärung veröffentlichen wir hier in Kürze.</p>
-      <h2>Verantwortlich</h2>
+      <h1>Datenschutzerklärung für die App Jumy</h1>
+      <p class="stand">Stand: 3. Dezember 2026</p>
+
+      <h2>1. Kurz gesagt</h2>
+      <ul>
+        <li>Jumy ist ein KI-Begleiter für dein Wohlbefinden. Anbieter ist die InnerXP GmbH.</li>
+        <li>Deine Gespräche laufen auf Servern in der EU und werden dort gespeichert.</li>
+        <li><strong>Deine Stimme wird nicht aufgezeichnet.</strong> Gespeichert wird nur der Text des Gesprächs.</li>
+        <li>Was Jumy sich über dich merkt, kannst du jederzeit einsehen und einzeln löschen.</li>
+        <li>Angaben zu deinem Wohlbefinden und deiner Gesundheit verarbeiten wir nur mit deiner ausdrücklichen Einwilligung.</li>
+        <li>Wir verkaufen keine Daten und nutzen keine Werbe- oder Tracking-Dienste von Drittanbietern in der App.</li>
+      </ul>
+
+      <h2>2. Verantwortlicher</h2>
       <p>InnerXP GmbH<br>
          Unterer Sandweg 4, 85139 Wettstetten, Deutschland<br>
-         Geschäftsführer: Robert Müller</p>
-      <p>Fragen zum Datenschutz und zu deinen Rechten beantworten wir gern: <a href="mailto:hello@innerxp.ai">hello@innerxp.ai</a></p>
+         Geschäftsführer: Robert Müller · E-Mail: <a href="mailto:hello@jumy.ai">hello@jumy.ai</a></p>
+      <p>Einen Datenschutzbeauftragten benennen wir bis zum öffentlichen Start der App. Bis dahin erreichst du uns zu allen Datenschutzfragen unter <a href="mailto:hello@jumy.ai">hello@jumy.ai</a>.</p>
+
+      <h2>3. Welche Daten wir verarbeiten</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Bereich</th><th>Daten</th></tr>
+        <tr><td>Konto</td><td>E-Mail-Adresse, Name (falls angegeben), Anmeldekennung bei Apple oder Google, Spracheinstellung, Markt (DE/AT/CH), deine Zustimmungen aus dem Onboarding mit Zeitpunkt (Alter ab 18, Nutzungsbedingungen und Datenschutz, Einwilligung nach Abschnitt 4.4)</td></tr>
+        <tr><td>Gespräche mit Jumy</td><td>Text deiner Nachrichten und der Antworten; bei Sprachgesprächen das automatisch erstellte Transkript. <strong>Rohaudio wird nicht gespeichert.</strong></td></tr>
+        <tr><td>Gedächtnis („Was Jumy sich merkt“)</td><td>Einzelne Angaben, die du im Gespräch machst, z.&nbsp;B. Vorlieben, Pläne, Lebensumstände — auch Angaben zu Befinden und Gesundheit, wenn du sie erzählst</td></tr>
+        <tr><td>Wohlbefinden</td><td>Tageswert zur Stimmung (1–5), optionale Notizen, Antworten im WHO-5-Fragebogen</td></tr>
+        <tr><td>Nutzung der App</td><td>gewählte, abgeschlossene und abgebrochene Quests, Punkte, Level, Serien, Zeitpunkte</td></tr>
+        <tr><td>Abonnement</td><td>Abo-Status, Testzeitraum, Kaufbelege der Stores (ohne Zahlungsdaten)</td></tr>
+        <tr><td>Technik</td><td>Gerätetyp, Betriebssystem, App-Version, Push-Token, Fehler- und Diagnosedaten, IP-Adresse beim Verbindungsaufbau</td></tr>
+      </table></div>
+      <p>Zahlungsdaten (Karte, Konto) erhalten wir nicht; die Zahlung wickeln Apple bzw. Google ab.</p>
+
+      <h2>4. Zwecke und Rechtsgrundlagen</h2>
+      <p><strong>4.1 App bereitstellen</strong> — Konto, Gespräche, Quests, Journal, Abo-Funktionen. Rechtsgrundlage: Vertrag (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO).</p>
+      <p><strong>4.2 Sicherheit und Missbrauchsschutz</strong> — Schutz der Systeme, Fehleranalyse, Kostenschutz. Rechtsgrundlage: berechtigtes Interesse (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).</p>
+      <p><strong>4.3 Produkt verbessern</strong> — Auswertung der Nutzung in pseudonymisierter Form, ohne Gesprächsinhalte. Rechtsgrundlage: berechtigtes Interesse (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Du kannst widersprechen (Abschnitt 10).</p>
+      <p><strong>4.4 Wohlbefinden und Gesundheit — nur mit ausdrücklicher Einwilligung</strong> (Art.&nbsp;9 Abs.&nbsp;2 lit.&nbsp;a DSGVO). Bevor du Jumy nutzt, fragen wir dich im Onboarding ausdrücklich, ob wir Angaben zu deinem Wohlbefinden und deiner Gesundheit verarbeiten dürfen. Dazu gehören:</p>
+      <ul>
+        <li><strong>WHO-5-Fragebogen und Tageswert:</strong> Deine Antworten werden gespeichert, damit du im Journal sehen kannst, wie es dir über die Zeit geht. Eine Punktzahl wird dir nicht angezeigt. Das Ergebnis löst nichts aus: Alle sehen danach denselben Hinweis, wo sie in den Einstellungen Hilfe und Unterstützung finden.</li>
+        <li><strong>Gesundheitsangaben im Gedächtnis:</strong> Erzählst du Jumy etwas über deine Gesundheit oder dein Befinden, kann Jumy das berücksichtigen — nur als Rücksicht (z.&nbsp;B. keine Knieübung, wenn dein Knie schmerzt) und um Vorschläge an dich anzupassen. Jumy stellt daraus keine Diagnose, bietet keine Behandlung an und wertet dein Befinden nicht über die Zeit aus.</li>
+      </ul>
+      <p>Jumy ist ein Begleiter, der sich merkt, was du erzählst. Angaben zu deinem Befinden lassen sich aus den Gesprächen nicht sinnvoll heraustrennen. Deshalb ist diese Einwilligung Voraussetzung für die Nutzung der App. Du kannst sie jederzeit mit Wirkung für die Zukunft widerrufen. Weil die App ohne diese Einwilligung nicht funktioniert, bedeutet ein Widerruf, dass wir dein Konto löschen: Lösche es in der App unter Profil → Datenschutz → Konto löschen, oder schreib uns an <a href="mailto:hello@jumy.ai">hello@jumy.ai</a>, dann löschen wir es für dich.</p>
+      <p><strong>4.5 Schutz in Krisen.</strong> Die Texte deiner Gespräche werden automatisch darauf geprüft, ob du ausdrücklich äußerst, dir das Leben nehmen oder dich verletzen zu wollen. Dann zeigt die App Notrufnummern und Krisendienste an. Gespeichert wird dabei nur, <strong>dass</strong> der Hinweis ausgelöst wurde (Stufe, Zeitpunkt), nicht der Gesprächsinhalt. Es gibt keine dauerhafte Kennzeichnung deines Kontos. <strong>Äußerungen zu Suizid oder Selbstverletzung speichert das Gedächtnis nie.</strong> Rechtsgrundlage: deine Einwilligung nach 4.4 (Art.&nbsp;9 Abs.&nbsp;2 lit.&nbsp;a DSGVO) und der Schutz lebenswichtiger Interessen (Art.&nbsp;9 Abs.&nbsp;2 lit.&nbsp;c DSGVO).</p>
+      <p><strong>4.6 Keine automatisierten Entscheidungen</strong> mit rechtlicher oder ähnlich erheblicher Wirkung (Art.&nbsp;22 DSGVO). Vorschläge von Jumy sind Angebote; du entscheidest.</p>
+
+      <h2>5. Jumy ist eine KI</h2>
+      <p>Die Antworten von Jumy erzeugt ein KI-Modell von Google (Gemini, über Google Cloud Vertex AI). Dafür werden deine Nachricht, der bisherige Gesprächsverlauf und die für das Gespräch nötigen Angaben aus dem Gedächtnis an das Modell übermittelt. Die Verarbeitung erfolgt innerhalb der EU. Google verwendet diese Daten nicht, um seine KI-Modelle zu trainieren. Damit Antworten schneller kommen, kann Google Eingaben bis zu 24 Stunden zwischenspeichern; zur Erkennung von Missbrauch kann Google Eingaben vorübergehend protokollieren.</p>
+
+      <h2>6. Speicherort</h2>
+      <p>Deine Gespräche laufen auf Servern in der EU und werden dort gespeichert. Das gilt auch für alle übrigen App-Daten bei Google Cloud.</p>
+
+      <h2>7. Empfänger</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Empfänger</th><th>Zweck</th><th>Ort</th><th>Grundlage</th></tr>
+        <tr><td>Google Cloud EMEA Ltd. (Google Cloud, Firebase, Vertex AI)</td><td>Hosting, Datenbank, Anmeldung, Push, KI-Modell</td><td>EU</td><td>Auftragsverarbeitung (Art.&nbsp;28 DSGVO)</td></tr>
+        <tr><td>TOV Olearis, Charkiw (Ukraine)</td><td>Entwicklung, Wartung und Betrieb der App; Zugriff auf Systeme aus der Ukraine</td><td>Ukraine (Drittland)</td><td>Auftragsverarbeitung (Art.&nbsp;28 DSGVO) und EU-Standardvertragsklauseln (Art.&nbsp;46 Abs.&nbsp;2 lit.&nbsp;c DSGVO)</td></tr>
+        <tr><td>RevenueCat, Inc.</td><td>Verwaltung des Abo-Status mit pseudonymer Kennung</td><td>USA</td><td>Auftragsverarbeitung (Art.&nbsp;28 DSGVO) und EU-Standardvertragsklauseln (Art.&nbsp;46 Abs.&nbsp;2 lit.&nbsp;c DSGVO)</td></tr>
+        <tr><td>Netlify, Inc.</td><td>Anmelde-, Einladungs- und Infoseiten unter app.innerxp.ai</td><td>USA</td><td>Auftragsverarbeitung (Art.&nbsp;28 DSGVO); EU-US Data Privacy Framework (Art.&nbsp;45 DSGVO), ersatzweise EU-Standardvertragsklauseln</td></tr>
+        <tr><td>Apple Inc. / Google LLC (App Store, Google Play)</td><td>Kauf, Zahlung, Abo-Verwaltung, Push-Zustellung</td><td>—</td><td>eigene Verantwortung der Stores; es gelten deren Datenschutzhinweise</td></tr>
+      </table></div>
+      <p>Behörden erhalten Daten nur, wenn wir gesetzlich dazu verpflichtet sind.</p>
+
+      <h2>8. Anmeldung mit Apple oder Google</h2>
+      <p>Meldest du dich mit Apple oder Google an, erhalten wir von dort eine Kennung, deine E-Mail-Adresse (bei Apple ggf. eine Weiterleitungsadresse) und, falls freigegeben, deinen Namen. Für die Anmeldung selbst gelten die Datenschutzhinweise von Apple bzw. Google.</p>
+
+      <h2>9. Speicherdauer und Löschen</h2>
+      <ul>
+        <li><strong>Gesprächsprotokolle, Journal, Quests:</strong> bis zur Löschung deines Kontos.</li>
+        <li><strong>Gedächtnis:</strong> bis du einen Eintrag löschst oder dein Konto löschst. Zwei Grenzen beim Löschen einzelner Einträge: In einem gerade laufenden Sprachgespräch kann Jumy die gelöschte Angabe noch bis zum Ende dieses Gesprächs (höchstens 15 Minuten) berücksichtigen. Und erzählst du dieselbe Sache später erneut, kann Jumy sie sich wieder merken.</li>
+        <li><strong>Krisenhinweis-Ereignisse:</strong> nur Stufe und Zeitpunkt, ohne Inhalt; der Zähler für Hinweise läuft nach 14 Tagen ab.</li>
+        <li><strong>Technische Protokolle:</strong> 30 Tage.</li>
+        <li><strong>Sicherungskopien:</strong> werden nach 7 Tagen überschrieben.</li>
+        <li><strong>Konto löschen:</strong> in der App unter Profil → Datenschutz → Konto löschen, oder per E-Mail an <a href="mailto:hello@jumy.ai">hello@jumy.ai</a>. Wir löschen deine Daten dann unverzüglich, spätestens innerhalb von 30 Tagen; in Sicherungskopien sind sie spätestens 7 Tage danach nicht mehr enthalten. Gesetzliche Aufbewahrungspflichten (z.&nbsp;B. für Abrechnungsunterlagen) bleiben unberührt.</li>
+      </ul>
+
+      <h2>10. Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft (Art.&nbsp;15), Berichtigung (Art.&nbsp;16), Löschung (Art.&nbsp;17), Einschränkung der Verarbeitung (Art.&nbsp;18), Datenübertragbarkeit (Art.&nbsp;20) und Widerspruch gegen Verarbeitungen aufgrund berechtigter Interessen (Art.&nbsp;21 DSGVO). Eine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen (Art.&nbsp;7 Abs.&nbsp;3 DSGVO). Schreib uns dafür an <a href="mailto:hello@jumy.ai">hello@jumy.ai</a>.</p>
+      <p><strong>Auskunft und Kopie deiner Daten:</strong> Eine Kopie deiner Daten kannst du jederzeit selbst erstellen: Profil → Datenschutz → Datenexport. Die App erstellt dann eine Datei, die du auf deinem Gerät speichern kannst. Der Export enthält nicht alles, was wir verarbeiten — zum Beispiel keine Sicherheitseinstufungen deiner Gespräche (Abschnitt 4.5) und keine technischen Protokolle. Eine vollständige Auskunft bekommst du auf Anfrage an <a href="mailto:hello@jumy.ai">hello@jumy.ai</a>, in der Regel innerhalb eines Monats. Damit wir die Daten nicht an die falsche Person geben, schreib bitte von der E-Mail-Adresse, mit der du in der App angemeldet bist.</p>
+      <p>Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der für uns zuständigen: Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.</p>
+
+      <h2>11. Berechtigungen auf deinem Gerät</h2>
+      <ul>
+        <li><strong>Mikrofon</strong> — nur für Sprachgespräche mit Jumy, nur während du sprichst.</li>
+        <li><strong>Mitteilungen</strong> — für Erinnerungen, nur wenn du zustimmst.</li>
+      </ul>
+      <p>Beides kannst du jederzeit in den Einstellungen deines Geräts ändern.</p>
+
+      <h2>12. Alter</h2>
+      <p>Die App ist für Personen ab 18 Jahren bestimmt. Im Onboarding bestätigst du, dass du mindestens 18 bist. Wir verarbeiten wissentlich keine Daten von Minderjährigen.</p>
+
+      <h2>13. Sicherheit</h2>
+      <p>Wir schützen deine Daten mit technischen und organisatorischen Maßnahmen, u.&nbsp;a. verschlüsselter Übertragung, Zugriffsbeschränkung nach Rollen und getrennten Entwicklungs- und Produktionssystemen.</p>
+
+      <h2>14. Änderungen</h2>
+      <p>Wenn sich diese Datenschutzerklärung ändert, informieren wir dich in der App. Die jeweils aktuelle Fassung findest du unter <a href="https://app.innerxp.ai/privacy">app.innerxp.ai/privacy</a>.</p>
     </section>
     <section id="en" lang="en">
-      <h1>Privacy policy for the InnerXP app</h1>
-      <p>This page is currently being revised. We will publish the full privacy policy here shortly.</p>
-      <h2>Controller</h2>
+      <h1>Privacy policy for the Jumy app</h1>
+      <p class="stand">Last updated: 3 December 2026</p>
+
+      <h2>1. In short</h2>
+      <ul>
+        <li>Jumy is an AI companion for your wellbeing, provided by InnerXP GmbH.</li>
+        <li>Your conversations run on servers in the EU and are stored there.</li>
+        <li><strong>Your voice is not recorded.</strong> Only the text of the conversation is stored.</li>
+        <li>You can see what Jumy remembers about you at any time and delete each item.</li>
+        <li>We only process information about your wellbeing and health with your explicit consent.</li>
+        <li>We do not sell data and do not use third-party advertising or tracking services in the app.</li>
+      </ul>
+
+      <h2>2. Controller</h2>
       <p>InnerXP GmbH<br>
          Unterer Sandweg 4, 85139 Wettstetten, Germany<br>
-         Managing director: Robert Müller</p>
-      <p>For questions about privacy and your rights, contact us at <a href="mailto:hello@innerxp.ai">hello@innerxp.ai</a></p>
+         Managing director: Robert Müller · Email: <a href="mailto:hello@jumy.ai">hello@jumy.ai</a></p>
+      <p>We will appoint a data protection officer before the public launch of the app. Until then, please contact us at <a href="mailto:hello@jumy.ai">hello@jumy.ai</a> with any privacy question.</p>
+
+      <h2>3. What data we process</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Area</th><th>Data</th></tr>
+        <tr><td>Account</td><td>Email address, name (if provided), sign-in ID from Apple or Google, language setting, market (DE/AT/CH), your consents from onboarding with timestamp (age 18+, terms and privacy policy, consent under section 4.4)</td></tr>
+        <tr><td>Conversations with Jumy</td><td>Text of your messages and of the replies; for voice conversations, the automatically created transcript. <strong>Raw audio is not stored.</strong></td></tr>
+        <tr><td>Memory (“What Jumy remembers”)</td><td>Individual things you mention in conversation, e.g. preferences, plans, life circumstances — including information about your wellbeing and health if you share it</td></tr>
+        <tr><td>Wellbeing</td><td>Daily mood value (1–5), optional notes, answers to the WHO-5 questionnaire</td></tr>
+        <tr><td>App usage</td><td>Quests chosen, completed and abandoned, points, levels, streaks, timestamps</td></tr>
+        <tr><td>Subscription</td><td>Subscription status, trial period, store purchase receipts (without payment details)</td></tr>
+        <tr><td>Technical</td><td>Device type, operating system, app version, push token, error and diagnostic data, IP address when connecting</td></tr>
+      </table></div>
+      <p>We do not receive payment details (card, account); payments are handled by Apple or Google.</p>
+
+      <h2>4. Purposes and legal bases</h2>
+      <p><strong>4.1 Providing the app</strong> — account, conversations, quests, journal, subscription features. Legal basis: contract (Art.&nbsp;6(1)(b) GDPR).</p>
+      <p><strong>4.2 Security and abuse prevention</strong> — protecting our systems, analysing errors, controlling costs. Legal basis: legitimate interest (Art.&nbsp;6(1)(f) GDPR).</p>
+      <p><strong>4.3 Improving the product</strong> — analysing usage in pseudonymised form, without conversation content. Legal basis: legitimate interest (Art.&nbsp;6(1)(f) GDPR). You can object (section 10).</p>
+      <p><strong>4.4 Wellbeing and health — only with explicit consent</strong> (Art.&nbsp;9(2)(a) GDPR). Before you use Jumy, we ask you explicitly during onboarding whether we may process information about your wellbeing and health. This includes:</p>
+      <ul>
+        <li><strong>WHO-5 questionnaire and daily value:</strong> Your answers are stored so you can see in the journal how you have been doing over time. You are not shown a score. The result does not trigger anything: everyone then sees the same note on where to find help and support in the settings.</li>
+        <li><strong>Health information in memory:</strong> If you tell Jumy something about your health or how you feel, Jumy may take it into account — only out of consideration (e.g. no knee exercise if your knee hurts) and to tailor suggestions to you. Jumy does not make a diagnosis from it, does not offer treatment and does not evaluate your wellbeing over time.</li>
+      </ul>
+      <p>Jumy is a companion that remembers what you tell it. Information about how you feel cannot be meaningfully separated from the conversations. That is why this consent is a requirement for using the app. You can withdraw it at any time with effect for the future. Because the app does not work without this consent, withdrawing it means we delete your account: delete it in the app under Profile → Privacy → Delete account, or write to us at <a href="mailto:hello@jumy.ai">hello@jumy.ai</a> and we will delete it for you.</p>
+      <p><strong>4.5 Protection in a crisis.</strong> The text of your conversations is checked automatically for explicit statements that you want to take your own life or harm yourself. The app then shows emergency numbers and crisis services. All we store is <strong>that</strong> the notice was triggered (level, time), not the content of the conversation. Your account is not permanently flagged. <strong>Memory never stores statements about suicide or self-harm.</strong> Legal basis: your consent under 4.4 (Art.&nbsp;9(2)(a) GDPR) and the protection of vital interests (Art.&nbsp;9(2)(c) GDPR).</p>
+      <p><strong>4.6 No automated decisions</strong> with legal or similarly significant effects (Art.&nbsp;22 GDPR). Jumy's suggestions are offers; you decide.</p>
+
+      <h2>5. Jumy is an AI</h2>
+      <p>Jumy's replies are generated by an AI model from Google (Gemini, via Google Cloud Vertex AI). To do this, your message, the conversation so far and the information from memory needed for the conversation are sent to the model. Processing takes place within the EU. Google does not use this data to train its AI models. To speed up replies, Google may cache inputs for up to 24 hours; to detect abuse, Google may log inputs temporarily.</p>
+
+      <h2>6. Where data is stored</h2>
+      <p>Your conversations run on servers in the EU and are stored there. The same applies to all other app data at Google Cloud.</p>
+
+      <h2>7. Recipients</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Recipient</th><th>Purpose</th><th>Location</th><th>Basis</th></tr>
+        <tr><td>Google Cloud EMEA Ltd. (Google Cloud, Firebase, Vertex AI)</td><td>Hosting, database, sign-in, push, AI model</td><td>EU</td><td>Processing on our behalf (Art.&nbsp;28 GDPR)</td></tr>
+        <tr><td>TOV Olearis, Kharkiv (Ukraine)</td><td>Development, maintenance and operation of the app; access to systems from Ukraine</td><td>Ukraine (third country)</td><td>Processing on our behalf (Art.&nbsp;28 GDPR) and EU Standard Contractual Clauses (Art.&nbsp;46(2)(c) GDPR)</td></tr>
+        <tr><td>RevenueCat, Inc.</td><td>Managing subscription status with a pseudonymous ID</td><td>USA</td><td>Processing on our behalf (Art.&nbsp;28 GDPR) and EU Standard Contractual Clauses (Art.&nbsp;46(2)(c) GDPR)</td></tr>
+        <tr><td>Netlify, Inc.</td><td>Sign-in, invitation and information pages at app.innerxp.ai</td><td>USA</td><td>Processing on our behalf (Art.&nbsp;28 GDPR); EU-US Data Privacy Framework (Art.&nbsp;45 GDPR), alternatively EU Standard Contractual Clauses</td></tr>
+        <tr><td>Apple Inc. / Google LLC (App Store, Google Play)</td><td>Purchase, payment, subscription management, push delivery</td><td>—</td><td>The stores' own responsibility; their privacy notices apply</td></tr>
+      </table></div>
+      <p>Authorities only receive data where we are legally obliged to provide it.</p>
+
+      <h2>8. Signing in with Apple or Google</h2>
+      <p>If you sign in with Apple or Google, we receive an ID, your email address (with Apple possibly a relay address) and, if you allow it, your name. The sign-in itself is governed by Apple's or Google's privacy notices.</p>
+
+      <h2>9. Retention and deletion</h2>
+      <ul>
+        <li><strong>Conversation logs, journal, quests:</strong> until your account is deleted.</li>
+        <li><strong>Memory:</strong> until you delete an item or your account. Two limits when deleting individual items: in a voice conversation that is currently running, Jumy may still take the deleted item into account until the end of that conversation (at most 15 minutes). And if you tell Jumy the same thing again later, Jumy may remember it again.</li>
+        <li><strong>Crisis notice events:</strong> level and time only, without content; the notice counter expires after 14 days.</li>
+        <li><strong>Technical logs:</strong> 30 days.</li>
+        <li><strong>Backups:</strong> overwritten after 7 days.</li>
+        <li><strong>Deleting your account:</strong> in the app under Profile → Privacy → Delete account, or by email to <a href="mailto:hello@jumy.ai">hello@jumy.ai</a>. We then delete your data without undue delay, at the latest within 30 days; it is no longer contained in backups at the latest 7 days after that. Statutory retention obligations (e.g. for billing records) remain unaffected.</li>
+      </ul>
+
+      <h2>10. Your rights</h2>
+      <p>You have the right of access (Art.&nbsp;15), rectification (Art.&nbsp;16), erasure (Art.&nbsp;17), restriction of processing (Art.&nbsp;18), data portability (Art.&nbsp;20) and to object to processing based on legitimate interests (Art.&nbsp;21 GDPR). You can withdraw consent at any time with effect for the future (Art.&nbsp;7(3) GDPR). To do so, write to us at <a href="mailto:hello@jumy.ai">hello@jumy.ai</a>.</p>
+      <p><strong>Access and a copy of your data:</strong> You can create a copy of your data yourself at any time: Profile → Privacy → Data export. The app then creates a file you can save on your device. The export does not contain everything we process — for example, no safety classifications of your conversations (section 4.5) and no technical logs. You can get full information on request at <a href="mailto:hello@jumy.ai">hello@jumy.ai</a>, usually within one month. So that we do not give your data to the wrong person, please write from the email address you use to sign in to the app.</p>
+      <p>You can lodge a complaint with a data protection supervisory authority, for example the one responsible for us: Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach, Germany.</p>
+
+      <h2>11. Permissions on your device</h2>
+      <ul>
+        <li><strong>Microphone</strong> — only for voice conversations with Jumy, only while you speak.</li>
+        <li><strong>Notifications</strong> — for reminders, only if you agree.</li>
+      </ul>
+      <p>You can change both at any time in your device settings.</p>
+
+      <h2>12. Age</h2>
+      <p>The app is intended for people aged 18 and over. During onboarding you confirm that you are at least 18. We do not knowingly process data of minors.</p>
+
+      <h2>13. Security</h2>
+      <p>We protect your data with technical and organisational measures, including encrypted transmission, role-based access restrictions and separate development and production systems.</p>
+
+      <h2>14. Changes</h2>
+      <p>If this privacy policy changes, we will let you know in the app. The current version is always available at <a href="https://app.innerxp.ai/privacy">app.innerxp.ai/privacy</a>.</p>
+      <p>The German version is authoritative.</p>
     </section>
   </main>
-  <footer>InnerXP GmbH · Unterer Sandweg 4 · 85139 Wettstetten · <a href="mailto:hello@innerxp.ai">hello@innerxp.ai</a></footer>
+  <footer>InnerXP GmbH · Unterer Sandweg 4 · 85139 Wettstetten · <a href="mailto:hello@jumy.ai">hello@jumy.ai</a></footer>
 </body>
 </html>

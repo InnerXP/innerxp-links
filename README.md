@@ -58,11 +58,22 @@ page keeps this repository free of anything that could shadow `/.well-known/*`.
 |---|---|
 | `verifyEmail` | `accounts:update` with the `oobCode`, then reports the outcome |
 | `resetPassword` | verifies the code **first**, then shows the password form, then `accounts:resetPassword` |
-| anything else, or a missing code | generic failure |
+| none, and no code | *All set* — the page was opened as the **continue** URL (below) |
+| anything else, or a `mode` with no code | generic failure |
 
-Four outcomes, each in DE and EN: verified · link expired or already used · password set · generic
-failure. An invalid, expired and already-spent code are one outcome on purpose — Firebase tells
-them apart and the reader cannot, and all three mean the same thing: ask for a new link.
+Five outcomes, each in DE and EN: verified · link expired or already used · password set · all set
+· generic failure. An invalid, expired and already-spent code are one outcome on purpose — Firebase
+tells them apart and the reader cannot, and all three mean the same thing: ask for a new link.
+
+**On a desktop the page is reached with no code at all, and that is a success** (KAN-199). The
+mailed link is `https://<linkDomain>/__/auth/links?link=…`, and in a desktop browser Firebase sends
+it on to **its own** handler, `<project>.firebaseapp.com/__/auth/action`. That handler spends the
+code itself and, only once the action has succeeded, offers *Continue* to the continue URL — this
+page, bare: no `mode`, no `oobCode`. Until 2026-12-14 the page read a missing code as a failure and
+told a reader whose e-mail had just been verified that something went wrong. The bare address says
+nothing about which action finished, so the copy fits both: *"All set. Open Jumy and sign in to
+continue."* The `verifyEmail` and `resetPassword` rows above still run when a link reaches this
+page with its code — a hand-built link, or a backend-composed one.
 
 **The reset code is verified before the form is drawn.** A dead link should say so rather than let
 someone choose and confirm a password and only then be told it was never going to work.

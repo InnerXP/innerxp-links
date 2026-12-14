@@ -196,6 +196,7 @@ footer span{color:var(--border-subtle)}
       expired:      { title: 'Link expired',        body: 'That link has expired or was already used. Open Jumy and request a new one.' },
       resetDone:    { title: 'Password updated',    body: 'Your orbit is secure. Sign in to continue.' },
       failed:       { title: 'Something went wrong', body: "We couldn't complete that. Open Jumy and try again." },
+      done:         { title: 'All set',             body: 'Open Jumy and sign in to continue.' },
       resetTitle:   'Set new password',
       resetBody:    'Choose a password to secure your orbit.',
       password:     'Password',
@@ -214,6 +215,7 @@ footer span{color:var(--border-subtle)}
       expired:      { title: 'Link abgelaufen',     body: 'Dieser Link ist abgelaufen oder wurde bereits verwendet. Öffne Jumy und fordere einen neuen an.' },
       resetDone:    { title: 'Passwort aktualisiert', body: 'Dein Orbit ist sicher. Melde dich an, um fortzufahren.' },
       failed:       { title: 'Etwas ist schiefgelaufen', body: 'Wir konnten das nicht abschließen. Öffne Jumy und versuche es erneut.' },
+      done:         { title: 'Alles erledigt',      body: 'Öffne Jumy und melde dich an, um fortzufahren.' },
       resetTitle:   'Neues Passwort festlegen',
       resetBody:    'Wähle ein Passwort, um deinen Orbit zu sichern.',
       password:     'Passwort',
@@ -381,7 +383,14 @@ footer span{color:var(--border-subtle)}
   // ── entry ──────────────────────────────────────────────────────────────
   syncLangButtons();
 
-  if (!oobCode) {
+  if (!mode && !oobCode) {
+    // No action and no code: the page was opened as the *continue* URL. On a desktop the
+    // mailed link lands on Firebase's own handler first, which spends the code itself and
+    // offers "Continue" to this address only once the action has succeeded (KAN-199). So
+    // there is nothing left to do here and nothing has failed. The address carries no hint
+    // of which action it was, so the copy fits both a verified e-mail and a new password.
+    message('done', 'success', 'check');
+  } else if (!oobCode) {
     message('failed', 'error', 'warning');
   } else if (mode === 'verifyEmail') {
     message('loading', 'neutral', 'dots');
